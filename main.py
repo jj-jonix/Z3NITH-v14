@@ -460,6 +460,7 @@ async def purge_messages(interaction: discord.Interaction, amount: int):
 @bot.tree.command(name="game", description="anounces the matches", guild=(GUILD_ID))
 @discord.app_commands.checks.has_permissions(administrator=True)
 async def match(interaction: discord.Interaction, team1: str, team2: str, time: str, vc_number: int ):
+    channel = bot.get_channel(1375903567411675197)
     global matchno
     embed = discord.Embed(title="Veni Vidi Vici",
                         description=(f"**Match {matchno} **\n {team1} Vs {team2}\n\nPlayers are requested to report to VC Team {vc_number} at {time}"),
@@ -472,13 +473,15 @@ async def match(interaction: discord.Interaction, team1: str, team2: str, time: 
     embed.set_footer(text="Futurz Club",
                     icon_url="https://z3nith25.tech/assets/futurzclub.png")
 
-    await interaction.response.send_message(embed=embed)
+    await channel.send(embed=embed)
+    await interaction.response.send_message(f"Match {matchno} has been announced: {team1} vs {team2} at {time} in VC Team {vc_number}.", ephemeral=True)
     
     matchno = matchno + 1
 
 @bot.tree.command(name="result", description="anounce result for veni vidi vici", guild=(GUILD_ID))
 @discord.app_commands.checks.has_permissions(administrator=True)
 async def result(interaction: discord.Interaction, match_num: int, team1: str, team1_rounds: int, team2: str, team2_rounds: int, winner: str):
+    channel1 = bot.get_channel(1375903832097165412)
     embed = discord.Embed(title="Veni Vidi Vici",
                         description=(f"**Match {match_num} Result**\n{team1} - {team1_rounds}\n{team2} - {team2_rounds} \n\nWinner: {winner}"),
                         colour=0xe59f79)
@@ -490,7 +493,8 @@ async def result(interaction: discord.Interaction, match_num: int, team1: str, t
     embed.set_footer(text="Futurz Club",
                     icon_url="https://z3nith25.tech/assets/futurzclub.png")
 
-    await interaction.response.send_message(embed=embed)
+    await channel1.send(embed=embed)
+    await interaction.response.send_message(f"Result for Match {match_num} has been announced: {team1} - {team1_rounds}, {team2} - {team2_rounds}. Winner: {winner}.", ephemeral=True)
 
 @bot.tree.command(name="reset-match", description="Reset the match number for Veni Vidi Vici", guild=(GUILD_ID))
 @discord.app_commands.checks.has_permissions(administrator=True)
