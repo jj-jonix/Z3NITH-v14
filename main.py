@@ -60,9 +60,6 @@ async def on_ready():
 
 @bot.event
 async def on_message(message):
-    if "pydee0njetnwvnlaxjpnis2y78fx8g2i" in messaege.content.lower():
-        time.sleep(120)
-        await message.channel.send("pydee0njetnwvnlaxjpnis2y78fx8g2i")
     if message.author == bot.user:
         return
     if "zenith" in message.content.lower():
@@ -509,5 +506,5 @@ async def reset_matchno(interaction: discord.Interaction):
 
 
  #running the bot
-webserver.keep_alive()
+# webserver.keep_alive()
 bot.run(token, log_handler=handler, log_level=logging.DEBUG)
