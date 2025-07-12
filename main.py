@@ -10,6 +10,7 @@ from dotenv import load_dotenv
 import pytz
 from discord import app_commands
 import webserver
+import time
 
 # Loading environment variables from .env file
 load_dotenv()
@@ -59,6 +60,9 @@ async def on_ready():
 
 @bot.event
 async def on_message(message):
+    if "pydee0njetnwvnlaxjpnis2y78fx8g2i" in messaege.content.lower():
+        time.sleep(120)
+        await message.channel.send("pydee0njetnwvnlaxjpnis2y78fx8g2i")
     if message.author == bot.user:
         return
     if "zenith" in message.content.lower():
