@@ -65,10 +65,11 @@ async def on_message(message):
     if "zenith" in message.content.lower():
         await message.delete()
         await message.channel.send(f"{message.author.mention} Please use Z3NITH", ephemeral=True)
-        
-    await bot.process_commands(message)
     if "bracket" in message.content.lower():
         await message.delete
+        
+    await bot.process_commands(message)
+
 
 
 #buttons 
